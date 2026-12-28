@@ -1,0 +1,16 @@
+[Unit]
+Description=Pi local AI resource log
+After=pi-local-ai.service
+Wants=pi-local-ai.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/.cline/data/workspaces/chat/pi-local-ai
+ExecStart=/home/pi/.cline/data/workspaces/chat/pi-local-ai/tools/resource_monitor.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/pi/.cline/data/workspaces/chat/pi-local-ai/logs/monitor-service.log
+StandardError=append:/home/pi/.cline/data/workspaces/chat/pi-local-ai/logs/monitor-service.log
+
+[Install]
+WantedBy=default.target

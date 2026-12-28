@@ -1,0 +1,9 @@
+# serial-fix-uncapped: http://127.0.0.1:8090 model=256x256 backend=onnxruntime max_fps=0.0 box_render=blur (10.0s/phase)
+detect=off  /stream    {'frames': 186, 'fps': 18.56, 'p50': 50.9, 'p95': 76.5, 'p99': 77.3, 'max': 80.4}
+detect=off  /processed {'frames': 187, 'fps': 18.55, 'p50': 46.1, 'p95': 76.9, 'p99': 80.1, 'max': 101.0}
+detect=off  render_ms avg=10.27 privacy=6.08 encode=1.04 ttl=4.0  infer runs=10 fps=1.11 avg_ms=143.4 prio=nice=10 (yields to render/serial threads)
+detect=on   /stream    {'frames': 184, 'fps': 18.26, 'p50': 63.3, 'p95': 78.1, 'p99': 83.6, 'max': 85.5}
+detect=on   /processed {'frames': 185, 'fps': 18.29, 'p50': 56.5, 'p95': 82.9, 'p99': 95.7, 'max': 100.7}
+detect=on   render_ms avg=11.58 privacy=6.33 encode=1.06 ttl=4.0  infer runs=26 fps=1.02 avg_ms=174.39 prio=nice=10 (yields to render/serial threads)
+# delta  /processed p95 76.9 -> 82.9 ms   max 101.0 -> 100.7 ms   fps 18.55 -> 18.29
+# verdict: /processed cadence holds up with detection running

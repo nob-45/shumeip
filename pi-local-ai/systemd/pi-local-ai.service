@@ -1,0 +1,19 @@
+[Unit]
+Description=Pi local AI assistant (alerts + wake word + voice control FIFO)
+After=network-online.target pi-local-ai-ollama.service
+Wants=pi-local-ai-ollama.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/.cline/data/workspaces/chat/pi-local-ai
+Environment=PYTHONUNBUFFERED=1
+Environment=OLLAMA_HOST=127.0.0.1:11434
+Environment=OLLAMA_MODELS=/home/pi/.cline/data/workspaces/chat/pi-local-ai/models/ollama
+ExecStart=/home/pi/.cline/data/workspaces/chat/pi-local-ai/.venv/bin/python -u -m assistant.app --sensor sim --air-pin 22 --water-pin 23 --presence-pin 17 --uart-port /dev/serial0 --uart-baud 256000 --presence-debounce 1.5 --llm-timeout 180 --llm-keep-alive 24h --no-chat --wake --wake-seconds 4 --control-fifo %t/pi-local-ai.fifo --stats-interval 300 --web-host 0.0.0.0 --web-port 8000 --quiet
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/home/pi/.cline/data/workspaces/chat/pi-local-ai/logs/assistant-service.log
+StandardError=append:/home/pi/.cline/data/workspaces/chat/pi-local-ai/logs/assistant-service.log
+
+[Install]
+WantedBy=default.target

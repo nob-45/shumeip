@@ -1,0 +1,33 @@
+{
+  "name": "smart-home",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "server": "python3 -m server --port 8000 --web-root dist",
+    "server:camera": "python3 -m server --port 8000 --web-root dist --source esp32 --fps 6 --esp32-rotate 90",
+    "server:https": "python3 -m server --port 8000 --http-port 8080 --https-port 8443 --web-root dist --tls-cert certs/server.crt --tls-key certs/server.key",
+    "tls:init": "bash scripts/make-cert.sh",
+    "server:only": "python3 -m server --port 8000",
+    "server:real": "bash scripts/server-real.sh --port 8000 --web-root dist",
+    "server:real:only": "bash scripts/server-real.sh --port 8000",
+    "hw:selftest": "python3 -m server.hw_selftest",
+    "verify": "python3 -m server.verify --web-root dist"
+  },
+  "dependencies": {
+    "@paper-design/shaders": "^0.0.82",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "cross-env": "^7.0.3",
+    "tailwindcss": "^4.3.3",
+    "vite": "^6.0.7"
+  }
+}

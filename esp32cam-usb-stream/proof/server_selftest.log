@@ -1,0 +1,13 @@
+[web] 文件重放模式: 4 张图片 @ 12.0 fps
+[web] YOLO   : yolov8n-256.onnx imgsz=256 backend=onnxruntime threads=2 (加载 0.3s)
+[web] 推理节奏: 每 1s 一帧 | nice +10 | 框过期 4s -> 热力图不受推理拖累
+[infer] cpu priority: nice=10 (yields to render/serial threads)  interval=1.00s
+[vision] started  mode=heatmap_boxes  order=YOLO->heatmap  detect=threaded
+[web] 控制页面    http://localhost:8090/
+[web] 原始流      http://localhost:8090/stream
+[web] 热力图流    http://localhost:8090/processed
+[web] 快照        http://localhost:8090/snapshot  |  /snapshot/processed  |  /snapshot/detect
+[web] 状态        http://localhost:8090/status  |  http://localhost:8090/vision
+[web] 已收到第一帧: 640x480
+ * Serving Flask app 'camera_server'
+ * Debug mode: off

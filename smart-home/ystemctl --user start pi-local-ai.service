@@ -1,0 +1,13 @@
+○ pi-local-ai.service - Pi local AI assistant (alerts + wake word + voice control FIFO)
+     Loaded: loaded (]8;;file://raspberrypi/home/pi/.config/systemd/user/pi-local-ai.service\/home/pi/.config/systemd/user/pi-local-ai.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: inactive (dead) since Sat 2026-11-14 12:13:46 GMT; 31min ago
+   Duration: 35min 54.839s
+ Invocation: caae9095bb584fab8b0c7763b541f80c
+    Process: 1087 ExecStart=/home/pi/.cline/data/workspaces/chat/pi-local-ai/.venv/bin/python -u -m assistant.app --sensor gpio --air-pin 22 --water-pin 23 --presence-pin 17 --uart-port /dev/serial0 --uart-baud 256000 --presence-debounce 1.5 --no-chat --wake --wake-seconds 4 --control-fifo /run/user/1000/pi-local-ai.fifo --stats-interval 300 --web-host 0.0.0.0 --web-port 8000 --quiet (code=exited, status=0/SUCCESS)
+   Main PID: 1087 (code=exited, status=0/SUCCESS)
+        CPU: 1min 25.382s
+
+Nov 14 11:37:51 raspberrypi systemd[1019]: Started pi-local-ai.service - Pi local AI assistant (alerts + wake word + voice control FIFO).
+Nov 14 12:13:46 raspberrypi systemd[1019]: Stopping pi-local-ai.service - Pi local AI assistant (alerts + wake word + voice control FIFO)...
+Nov 14 12:13:46 raspberrypi systemd[1019]: Stopped pi-local-ai.service - Pi local AI assistant (alerts + wake word + voice control FIFO).
+Nov 14 12:13:46 raspberrypi systemd[1019]: pi-local-ai.service: Consumed 1min 25.382s CPU time.

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1730" viewBox="0 0 1680 1730">
+<rect width="1680" height="1730" fill="#FFFFFF"/>
+<text x="48" y="66" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="33" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">基于端侧多模态大模型的隐私保护型主动看护系统</text>
+<text x="48" y="104" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15.5" fill="#334155" text-anchor="start">技术路线图：感知采集 → 总线传输 → 边缘推理 → 交互应用 ｜ 四层全本地闭环</text>
+<text x="1632" y="62" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#2563EB" text-anchor="end" stroke="#2563EB" stroke-width="0.7">树莓派 4B ｜ 100% 本地化部署 ｜ 断网仍可用</text>
+<text x="1632" y="90" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#64748B" text-anchor="end">边缘计算 · 多模态融合 · 端云数据分级</text>
+<polyline points="48,124 1632,124" fill="none" stroke="#E2E8F0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="140" width="252" height="330" rx="14" ry="14" fill="#2563EB"/>
+<text x="174.0" y="247.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="30" fill="#A9C4F7" text-anchor="middle" stroke="#A9C4F7" stroke-width="0.7">01</text>
+<text x="174.0" y="299.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="27" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">感知层</text>
+<text x="174.0" y="329.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="10.5" fill="#A9C4F7" text-anchor="middle">PERCEPTION LAYER</text>
+<text x="174.0" y="355.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle">硬件采集与数据整形</text>
+<rect x="324" y="140" width="872" height="330" rx="14" ry="14" fill="#EAF1FE" stroke="#C3D6F9" stroke-width="1.4"/>
+<rect x="340" y="158" width="414" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#C3D6F9" stroke-width="1.2"/>
+<rect x="348" y="168" width="4" height="72" rx="2" ry="2" fill="#2563EB"/>
+<text x="362" y="185" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">视觉感知</text>
+<text x="438.0" y="184" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#2563EB" text-anchor="start" stroke="#2563EB" stroke-width="0.7">ESP32-CAM</text>
+<text x="362" y="210" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">USB 直连 · 内核识别为 V4L2 视频节点</text>
+<text x="362" y="229" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">640×480 @15fps 原始帧 · 仅驻留内存</text>
+<rect x="766" y="158" width="414" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#C3D6F9" stroke-width="1.2"/>
+<rect x="774" y="168" width="4" height="72" rx="2" ry="2" fill="#2563EB"/>
+<text x="788" y="185" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">音频交互</text>
+<text x="864.0" y="184" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#2563EB" text-anchor="start" stroke="#2563EB" stroke-width="0.7">USB 二合一</text>
+<text x="788" y="210" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">免驱麦克风 + 扬声器 · 零 GPIO 占用</text>
+<text x="788" y="229" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">硬件级 NS 降噪 + AEC 回声消除</text>
+<rect x="340" y="262" width="414" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#C3D6F9" stroke-width="1.2"/>
+<rect x="348" y="272" width="4" height="72" rx="2" ry="2" fill="#2563EB"/>
+<text x="362" y="289" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">睡眠雷达</text>
+<text x="438.0" y="288" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#2563EB" text-anchor="start" stroke="#2563EB" stroke-width="0.7">MR60BHA1</text>
+<text x="362" y="314" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">USB 转串口 · 正对胸廓安装</text>
+<text x="362" y="333" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">心率 / 呼吸 / 在床 · 标称精度 ≥95%</text>
+<rect x="766" y="262" width="414" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#C3D6F9" stroke-width="1.2"/>
+<rect x="774" y="272" width="4" height="72" rx="2" ry="2" fill="#2563EB"/>
+<text x="788" y="289" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">跌倒雷达</text>
+<text x="864.0" y="288" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#2563EB" text-anchor="start" stroke="#2563EB" stroke-width="0.7">DFRobot C1001</text>
+<text x="788" y="314" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">原生 UART 直连 · 顶装俯视</text>
+<text x="788" y="333" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">姿态突变 / 跌倒判定 · 独立通道</text>
+<rect x="340" y="366" width="840" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#C3D6F9" stroke-width="1.2"/>
+<rect x="348" y="376" width="4" height="72" rx="2" ry="2" fill="#2563EB"/>
+<text x="362" y="393" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">环境感知</text>
+<text x="438.0" y="392" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#2563EB" text-anchor="start" stroke="#2563EB" stroke-width="0.7">全数字接口</text>
+<text x="362" y="418" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">A02YYUW 防水超声波 · 水位（3cm 极小盲区 · 滑动滤波）　　SHT40 温湿度（I2C · ±0.2°C / ±1.8%RH）</text>
+<text x="362" y="437" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">Gravity CO 一氧化碳（电化学 · 出厂校准 · I2C/ADC）　　→ 全面替代廉价模拟器件，杜绝漂移型误报</text>
+<rect x="48" y="522" width="252" height="252" rx="14" ry="14" fill="#0D9488"/>
+<text x="174.0" y="590.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="30" fill="#9FD9D2" text-anchor="middle" stroke="#9FD9D2" stroke-width="0.7">02</text>
+<text x="174.0" y="642.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="27" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">传输层</text>
+<text x="174.0" y="672.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="10.5" fill="#9FD9D2" text-anchor="middle">TRANSPORT LAYER</text>
+<text x="174.0" y="698.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle">总线规划与分级网关</text>
+<rect x="324" y="522" width="872" height="252" rx="14" ry="14" fill="#E6F6F4" stroke="#A9DED8" stroke-width="1.4"/>
+<rect x="340" y="540" width="204" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#A9DED8" stroke-width="1.2"/>
+<rect x="348" y="550" width="4" height="66" rx="2" ry="2" fill="#0D9488"/>
+<text x="446.0" y="570" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15" fill="#0D9488" text-anchor="middle" stroke="#0D9488" stroke-width="0.7">USB 2.0</text>
+<text x="446.0" y="592" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#334155" text-anchor="middle">视觉 · 音频 · 双雷达转接</text>
+<text x="446.0" y="610" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#64748B" text-anchor="middle">带宽预留 ≥8MB/s</text>
+<rect x="552" y="540" width="204" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#A9DED8" stroke-width="1.2"/>
+<rect x="560" y="550" width="4" height="66" rx="2" ry="2" fill="#0D9488"/>
+<text x="658.0" y="570" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15" fill="#0D9488" text-anchor="middle" stroke="#0D9488" stroke-width="0.7">原生 UART</text>
+<text x="658.0" y="592" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#334155" text-anchor="middle">C1001 跌倒雷达独占</text>
+<text x="658.0" y="610" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#64748B" text-anchor="middle">独占 PL011 串口</text>
+<rect x="764" y="540" width="204" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#A9DED8" stroke-width="1.2"/>
+<rect x="772" y="550" width="4" height="66" rx="2" ry="2" fill="#0D9488"/>
+<text x="870.0" y="570" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15" fill="#0D9488" text-anchor="middle" stroke="#0D9488" stroke-width="0.7">I2C-1</text>
+<text x="870.0" y="592" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#334155" text-anchor="middle">SHT40 · Gravity CO</text>
+<text x="870.0" y="610" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#64748B" text-anchor="middle">100kHz · 地址不冲突</text>
+<rect x="976" y="540" width="204" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#A9DED8" stroke-width="1.2"/>
+<rect x="984" y="550" width="4" height="66" rx="2" ry="2" fill="#0D9488"/>
+<text x="1082.0" y="570" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15" fill="#0D9488" text-anchor="middle" stroke="#0D9488" stroke-width="0.7">DSI</text>
+<text x="1082.0" y="592" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#334155" text-anchor="middle">7 寸官方触控屏</text>
+<text x="1082.0" y="610" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.3" fill="#64748B" text-anchor="middle">免驱 · 不占 USB 带宽</text>
+<rect x="340" y="640" width="410" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#A9DED8" stroke-width="1.2"/>
+<rect x="348" y="650" width="4" height="100" rx="2" ry="2" fill="#0D9488"/>
+<text x="362" y="667" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">udev 设备名固化</text>
+<text x="362" y="692" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">按厂商 / 产品 ID + 物理端口路径绑定软链接</text>
+<text x="362" y="711" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">/dev/ttyRadarSleep、/dev/ttyWaterLevel</text>
+<text x="362" y="730" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">杜绝重启后 ttyUSB0/1 互换导致的串口错配</text>
+<rect x="766" y="640" width="414" height="120" rx="10" ry="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="774" y="650" width="4" height="100" rx="2" ry="2" fill="#475569"/>
+<text x="788" y="667" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">唯一出域网关</text>
+<text x="912" y="666" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#475569" text-anchor="start" stroke="#475569" stroke-width="0.7">字段级白名单</text>
+<text x="788" y="692" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">全部出域流量经同一收敛点转发，不存在旁路</text>
+<text x="788" y="711" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">L0 类字段在序列化层即被拒绝 → 架构级不可外发</text>
+<text x="788" y="730" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">审计友好：抓包即可证明“原始数据零外发”</text>
+<rect x="48" y="826" width="252" height="442" rx="14" ry="14" fill="#E07A0C"/>
+<text x="174.0" y="989.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="30" fill="#FADCB6" text-anchor="middle" stroke="#FADCB6" stroke-width="0.7">03</text>
+<text x="174.0" y="1041.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="27" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">边缘计算层</text>
+<text x="174.0" y="1071.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="10.5" fill="#FADCB6" text-anchor="middle">EDGE COMPUTING</text>
+<text x="174.0" y="1097.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle">流水线解耦与多模态融合</text>
+<rect x="324" y="826" width="872" height="442" rx="14" ry="14" fill="#FEF3E4" stroke="#F6D3A6" stroke-width="1.4"/>
+<rect x="340" y="838" width="269" height="318" rx="12" ry="12" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.3"/>
+<rect x="356" y="853" width="34" height="3" rx="1.5" ry="1.5" fill="#E07A0C"/>
+<text x="356" y="871" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15.5" fill="#E07A0C" text-anchor="start" stroke="#E07A0C" stroke-width="0.7">隐私视觉流水线</text>
+<text x="356" y="889" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">多进程解耦 · 原图阅后即焚</text>
+<polyline points="372,916.0 372,1088.0" fill="none" stroke="#F6D3A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="354" y="900" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="372" cy="916.0" r="9" fill="#E07A0C"/>
+<text x="372" y="919.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">1</text>
+<text x="387" y="920.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">V4L2 视频采集（15fps）</text>
+<rect x="354" y="943" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="372" cy="959.0" r="9" fill="#E07A0C"/>
+<text x="372" y="962.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">2</text>
+<text x="387" y="963.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">共享内存环（丢旧保新）</text>
+<rect x="354" y="986" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="372" cy="1002.0" r="9" fill="#E07A0C"/>
+<text x="372" y="1005.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">3</text>
+<text x="387" y="1006.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">YOLO 检测（仅出包围框）</text>
+<rect x="354" y="1029" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="372" cy="1045.0" r="9" fill="#E07A0C"/>
+<text x="372" y="1048.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">4</text>
+<text x="387" y="1049.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">热力图渲染（不可逆）</text>
+<rect x="354" y="1072" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="372" cy="1088.0" r="9" fill="#E07A0C"/>
+<text x="372" y="1091.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">5</text>
+<text x="387" y="1092.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">硬件 H.264 编码（VideoCore）</text>
+<text x="354" y="1130" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">原图仅在本地内存推理，引用计数归零即覆写</text>
+<text x="354" y="1148" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">外发仅脱敏热力图，不可逆还原为原图</text>
+<rect x="625" y="838" width="269" height="318" rx="12" ry="12" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.3"/>
+<rect x="641" y="853" width="34" height="3" rx="1.5" ry="1.5" fill="#E07A0C"/>
+<text x="641" y="871" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15.5" fill="#E07A0C" text-anchor="start" stroke="#E07A0C" stroke-width="0.7">雷达防误报流水线</text>
+<text x="641" y="889" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">四级串联 · 逐层否决</text>
+<polyline points="657,916.0 657,1045.0" fill="none" stroke="#F6D3A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="639" y="900" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="657" cy="916.0" r="9" fill="#E07A0C"/>
+<text x="657" y="919.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">1</text>
+<text x="672" y="920.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">1.5s 窗口去抖</text>
+<rect x="639" y="943" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="657" cy="959.0" r="9" fill="#E07A0C"/>
+<text x="657" y="962.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">2</text>
+<text x="672" y="963.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">60s 冷却期</text>
+<rect x="639" y="986" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="657" cy="1002.0" r="9" fill="#E07A0C"/>
+<text x="657" y="1005.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">3</text>
+<text x="672" y="1006.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">距离门动态校准</text>
+<rect x="639" y="1029" width="241" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="657" cy="1045.0" r="9" fill="#E07A0C"/>
+<text x="657" y="1048.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">4</text>
+<text x="672" y="1049.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">语音二次确认</text>
+<text x="639" y="1087" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">睡眠支路并行输出心率 / 呼吸稳健估计</text>
+<text x="639" y="1105" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">雷达底层判定不作为告警直出条件</text>
+<text x="639" y="1123" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">真跌倒升级路径不被否决链路阻断</text>
+<rect x="910" y="838" width="270" height="318" rx="12" ry="12" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.3"/>
+<rect x="926" y="853" width="34" height="3" rx="1.5" ry="1.5" fill="#E07A0C"/>
+<text x="926" y="871" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15.5" fill="#E07A0C" text-anchor="start" stroke="#E07A0C" stroke-width="0.7">语音交互流水线</text>
+<text x="926" y="889" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">全本地闭环 · 可打断</text>
+<polyline points="942,916.0 942,1045.0" fill="none" stroke="#F6D3A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="924" y="900" width="242" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="942" cy="916.0" r="9" fill="#E07A0C"/>
+<text x="942" y="919.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">1</text>
+<text x="957" y="920.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">唤醒词「小康」</text>
+<rect x="924" y="943" width="242" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="942" cy="959.0" r="9" fill="#E07A0C"/>
+<text x="942" y="962.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">2</text>
+<text x="957" y="963.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Vosk 本地流式识别</text>
+<rect x="924" y="986" width="242" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="942" cy="1002.0" r="9" fill="#E07A0C"/>
+<text x="942" y="1005.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">3</text>
+<text x="957" y="1006.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Qwen 端侧推理 · 多轮记忆</text>
+<rect x="924" y="1029" width="242" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.0"/>
+<circle cx="942" cy="1045.0" r="9" fill="#E07A0C"/>
+<text x="942" y="1048.7" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">4</text>
+<text x="957" y="1049.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#334155" text-anchor="start">Piper TTS 本地合成</text>
+<text x="924" y="1087" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">抢占打断：播报中持续拾音，随时可插话</text>
+<text x="924" y="1105" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.2" fill="#64748B" text-anchor="start">二次确认结果回写事件状态机</text>
+<rect x="340" y="1166" width="840" height="84" rx="10" ry="10" fill="#FFFFFF" stroke="#F6D3A6" stroke-width="1.3"/>
+<text x="356" y="1190" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15" fill="#E07A0C" text-anchor="start" stroke="#E07A0C" stroke-width="0.7">多模态融合与事件分级状态机</text>
+<text x="1164" y="1189" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.5" fill="#64748B" text-anchor="end">证据加权 · 时间对齐 · 空间语义约束</text>
+<rect x="356" y="1206" width="51.0" height="28" rx="14" ry="14" fill="#E7F7EC" stroke="#16A34A" stroke-width="1.0"/>
+<text x="381.5" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#16A34A" text-anchor="middle" stroke="#16A34A" stroke-width="0.7">正常</text>
+<text x="420.0" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="13" fill="#64748B" text-anchor="middle">→</text>
+<rect x="433.0" y="1206" width="51.0" height="28" rx="14" ry="14" fill="#FEF5E0" stroke="#EA9A0B" stroke-width="1.0"/>
+<text x="458.5" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#EA9A0B" text-anchor="middle" stroke="#EA9A0B" stroke-width="0.7">关注</text>
+<text x="497.0" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="13" fill="#64748B" text-anchor="middle">→</text>
+<rect x="510.0" y="1206" width="51.0" height="28" rx="14" ry="14" fill="#FDE8ED" stroke="#E11D48" stroke-width="1.0"/>
+<text x="535.5" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#E11D48" text-anchor="middle" stroke="#E11D48" stroke-width="0.7">疑似</text>
+<text x="574.0" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="13" fill="#64748B" text-anchor="middle">→</text>
+<rect x="587.0" y="1206" width="51.0" height="28" rx="14" ry="14" fill="#FDE8ED" stroke="#B91C1C" stroke-width="1.0"/>
+<text x="612.5" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#B91C1C" text-anchor="middle" stroke="#B91C1C" stroke-width="0.7">告警</text>
+<text x="651.0" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="13" fill="#64748B" text-anchor="middle">→</text>
+<rect x="664.0" y="1206" width="63.5" height="28" rx="14" ry="14" fill="#F1F5F9" stroke="#475569" stroke-width="1.0"/>
+<text x="695.75" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.6" fill="#475569" text-anchor="middle" stroke="#475569" stroke-width="0.7">已处置</text>
+<text x="757.5" y="1225" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">每一跳均有进入条件、超时与回退路径</text>
+<rect x="48" y="1320" width="252" height="222" rx="14" ry="14" fill="#7C3AED"/>
+<text x="174.0" y="1373.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="30" fill="#D6C6FA" text-anchor="middle" stroke="#D6C6FA" stroke-width="0.7">04</text>
+<text x="174.0" y="1425.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="27" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">应用交互层</text>
+<text x="174.0" y="1455.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="10.5" fill="#D6C6FA" text-anchor="middle">APPLICATION LAYER</text>
+<text x="174.0" y="1481.0" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle">看板交互与断网高可用</text>
+<rect x="324" y="1320" width="872" height="222" rx="14" ry="14" fill="#F3EDFE" stroke="#D5C4F8" stroke-width="1.4"/>
+<rect x="340" y="1338" width="269" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#D5C4F8" stroke-width="1.2"/>
+<rect x="348" y="1348" width="4" height="66" rx="2" ry="2" fill="#7C3AED"/>
+<text x="362" y="1365" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">本地触控屏</text>
+<text x="454.0" y="1364" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#7C3AED" text-anchor="start" stroke="#7C3AED" stroke-width="0.7">7 寸 DSI</text>
+<text x="362" y="1390" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">免驱 · 供电稳定 · 常驻主界面</text>
+<text x="362" y="1409" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">断网时唯一可信界面</text>
+<rect x="625" y="1338" width="269" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#D5C4F8" stroke-width="1.2"/>
+<rect x="633" y="1348" width="4" height="66" rx="2" ry="2" fill="#7C3AED"/>
+<text x="647" y="1365" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">Web 看板</text>
+<text x="730.96875" y="1364" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#7C3AED" text-anchor="start" stroke="#7C3AED" stroke-width="0.7">L1 数据</text>
+<text x="647" y="1390" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">脱敏热力图 + 事件时间线 + 曲线</text>
+<text x="647" y="1409" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">加密鉴权 · 仅局域网可达</text>
+<rect x="910" y="1338" width="270" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#D5C4F8" stroke-width="1.2"/>
+<rect x="918" y="1348" width="4" height="66" rx="2" ry="2" fill="#7C3AED"/>
+<text x="932" y="1365" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="16" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">自然语音对话</text>
+<text x="1040.0" y="1364" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#7C3AED" text-anchor="start" stroke="#7C3AED" stroke-width="0.7">「小康」</text>
+<text x="932" y="1390" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">主动关怀播报 · 状态查询</text>
+<text x="932" y="1409" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.3" fill="#334155" text-anchor="start">抢占打断 · 双向确认</text>
+<rect x="340" y="1440" width="840" height="84" rx="10" ry="10" fill="#E4F2FB" stroke="#A9D3EB" stroke-width="1.3"/>
+<text x="356" y="1462" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="15" fill="#0369A1" text-anchor="start" stroke="#0369A1" stroke-width="0.7">断网降级 ≠ 系统失效</text>
+<text x="356" y="1486" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">感知 → 推理 → 融合 → 告警 → 语音对话：全部链路不经过公网，断网时功能不降级</text>
+<text x="356" y="1506" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">断网动作：关闭云端同步 · 推送失败写入本地队列 · 联网续传；云侧仅承载 L2 旁路</text>
+<polyline points="762,472 762,511" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="755.5,510 768.5,510 762,520" fill="#64748B"/>
+<text x="779" y="500.2" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">标准化数据块：id · ts · seq · payload · quality</text>
+<polyline points="762,776 762,815" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="755.5,814 768.5,814 762,824" fill="#64748B"/>
+<text x="779" y="804.2" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">共享内存零拷贝 · 串口 / 总线句柄直读</text>
+<polyline points="762,1270 762,1309" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="755.5,1308 768.5,1308 762,1318" fill="#64748B"/>
+<polygon points="755.5,1280 768.5,1280 762,1270" fill="#64748B"/>
+<text x="779" y="1298.2" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">L1 热力图 + L2 事件摘要 ｜ 语音抢占 / 二次确认回写</text>
+<polyline points="1199,305.0 1211,305.0" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1211,300.5 1219,305.0 1211,309.5" fill="#2563EB"/>
+<polyline points="1199,648.0 1211,648.0" fill="none" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1211,643.5 1219,648.0 1211,652.5" fill="#0D9488"/>
+<polyline points="1199,1047.0 1211,1047.0" fill="none" stroke="#E07A0C" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1211,1042.5 1219,1047.0 1211,1051.5" fill="#E07A0C"/>
+<polyline points="1199,1431.0 1211,1431.0" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1211,1426.5 1219,1431.0 1211,1435.5" fill="#7C3AED"/>
+<rect x="1220" y="140" width="412" height="1402" rx="14" ry="14" fill="#FCFDFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1240" y="176" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="21" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">端云数据分级</text>
+<text x="1240" y="200" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">贯穿全链路的隐私约束 · Privacy by Design</text>
+<polyline points="1240,216 1612,216" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1240" y="230" width="372" height="152" rx="12" ry="12" fill="#FDE8ED" stroke="#F6B9C7" stroke-width="1.3"/>
+<rect x="1256" y="244" width="45.0" height="24" rx="12" ry="12" fill="#E11D48"/>
+<text x="1278.5" y="261" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">L0</text>
+<text x="1311.0" y="261.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">原始数据</text>
+<text x="1258" y="288" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">原始图像帧 · 麦克风原始波形</text>
+<text x="1258" y="307" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">雷达原始波形 · 传感器原始读数</text>
+<text x="1258" y="326" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">驻留：仅进程内存，阅后即焚</text>
+<text x="1258" y="345" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">策略：架构级禁止外发 · 不落盘不缓存</text>
+<rect x="1240" y="394" width="372" height="128" rx="12" ry="12" fill="#FEF5E0" stroke="#F3D69A" stroke-width="1.3"/>
+<rect x="1256" y="408" width="45.0" height="24" rx="12" ry="12" fill="#EA9A0B"/>
+<text x="1278.5" y="425" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">L1</text>
+<text x="1311.0" y="425.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">脱敏特征</text>
+<text x="1258" y="452" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">人体热力图 · 包围框 · 姿态骨架</text>
+<text x="1258" y="471" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">心率 / 呼吸率数值 · 环境读数</text>
+<text x="1258" y="490" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">策略：仅局域网内加密传输</text>
+<rect x="1240" y="534" width="372" height="112" rx="12" ry="12" fill="#E7F7EC" stroke="#A9DFBB" stroke-width="1.3"/>
+<rect x="1256" y="548" width="45.0" height="24" rx="12" ry="12" fill="#16A34A"/>
+<text x="1278.5" y="565" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">L2</text>
+<text x="1311.0" y="565.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">事件摘要</text>
+<text x="1258" y="592" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">告警类型 · 时间戳 · 置信度与处置状态</text>
+<text x="1258" y="611" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">策略：最小必要 · 可推送云端（可选）</text>
+<rect x="1240" y="658" width="372" height="104" rx="12" ry="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+<rect x="1256" y="672" width="45.0" height="24" rx="12" ry="12" fill="#475569"/>
+<text x="1278.5" y="689" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">网关</text>
+<text x="1311.0" y="689.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">唯一出域网关</text>
+<text x="1258" y="716" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">字段级白名单 · L0 于序列化层即被拒绝</text>
+<text x="1258" y="735" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">可审计：抓包即可证“原始数据零外发”</text>
+<rect x="1240" y="774" width="372" height="120" rx="12" ry="12" fill="#E4F2FB" stroke="#A9D3EB" stroke-width="1.3"/>
+<rect x="1256" y="788" width="45.0" height="24" rx="12" ry="12" fill="#0369A1"/>
+<text x="1278.5" y="805" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12.5" fill="#FFFFFF" text-anchor="middle" stroke="#FFFFFF" stroke-width="0.7">断网</text>
+<text x="1311.0" y="805.5" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">高可用降级</text>
+<text x="1258" y="832" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">L2 旁路故障不回溯影响实时链路</text>
+<text x="1258" y="851" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">本地队列缓存 → 联网后按序续传</text>
+<text x="1258" y="870" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.9" fill="#334155" text-anchor="start">实时功能可用性目标 100%（待实测）</text>
+<rect x="1240" y="906" width="372" height="250" rx="12" ry="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+<text x="1258" y="934" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">图例</text>
+<text x="1298" y="934" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">Legend</text>
+<rect x="1258" y="952" width="26" height="14" rx="4" ry="4" fill="#2563EB"/>
+<text x="1294" y="963" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">感知层</text>
+<rect x="1258" y="980" width="26" height="14" rx="4" ry="4" fill="#0D9488"/>
+<text x="1294" y="991" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">传输层</text>
+<rect x="1258" y="1008" width="26" height="14" rx="4" ry="4" fill="#E07A0C"/>
+<text x="1294" y="1019" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">边缘计算层</text>
+<rect x="1258" y="1036" width="26" height="14" rx="4" ry="4" fill="#7C3AED"/>
+<text x="1294" y="1047" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="12" fill="#334155" text-anchor="start">应用交互层</text>
+<polyline points="1258,1074 1298,1074" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1288,1069 1300,1074 1288,1079" fill="#64748B"/>
+<text x="1310" y="1079" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.5" fill="#334155" text-anchor="start">数据流（自上而下单向贯通）</text>
+<polyline points="1258,1102 1298,1102" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1256,1107 1256,1097 1260,1102" fill="#64748B"/>
+<polygon points="1298,1097 1300,1102 1298,1107" fill="#64748B"/>
+<text x="1310" y="1107" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.5" fill="#334155" text-anchor="start">反馈（语音抢占 / 二次确认）</text>
+<text x="1258" y="1133" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">虚线同时表示：各层数据汇入分级网关校验</text>
+<rect x="1240" y="1168" width="372" height="354" rx="12" ry="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.3"/>
+<text x="1258" y="1196" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="14.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">关键指标锚点</text>
+<text x="1258" y="1216" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">用于验收与评审对照，仅列已确定项</text>
+<text x="1258" y="1246" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 原始帧外发数量：0（架构级约束）</text>
+<text x="1258" y="1272" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 跌倒判定去抖 1.5s / 冷却 60s</text>
+<text x="1258" y="1298" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 睡眠雷达标称生命体征精度 ≥95%</text>
+<text x="1258" y="1324" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 水位检测盲区 3cm</text>
+<text x="1258" y="1350" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 推流 ≥15fps 与推理帧率解耦</text>
+<text x="1258" y="1376" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 唤醒率 / 误报率 / 时延：待补充</text>
+<text x="1258" y="1402" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11.8" fill="#334155" text-anchor="start">· 断网功能可用性：待实测核查</text>
+<polyline points="1258,1434 1594,1434" fill="none" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1258" y="1458" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">注：标“待补充 / 待实测”者为样机阶段</text>
+<text x="1258" y="1476" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#64748B" text-anchor="start">取证项，申报书中不作预设结论。</text>
+<rect x="48" y="1564" width="1584" height="126" rx="12" ry="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="68" y="1590" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="13.5" fill="#0F172A" text-anchor="start" stroke="#0F172A" stroke-width="0.7">图注与阅读说明</text>
+<text x="68" y="1616" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#334155" text-anchor="start">① 数据流自上而下单向贯通：感知层输出标准化数据块（source_id / ts / seq / payload / quality_flag），传输层保证通道互不抢占，边缘层完成推理与融合，应用层负责交互与告警送达。</text>
+<text x="68" y="1642" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#334155" text-anchor="start">② 虚线为反馈通道：语音二次确认与抢占的结果回写事件状态机，可将“疑似”撤销为“正常”，或升级为“告警”。</text>
+<text x="68" y="1668" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="11" fill="#334155" text-anchor="start">③ 实时链路零公网依赖；网络仅作为 L2 事件摘要的可选旁路，断网属功能降级而非系统失效。</text>
+<text x="840" y="1712" font-family="Helvetica Neue, Arial, DejaVu Sans, Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, PingFang SC, Droid Sans Fallback, sans-serif" font-size="13" fill="#64748B" text-anchor="middle">图 1　系统技术路线图：四层全本地闭环（感知采集 → 总线传输 → 边缘推理 → 交互应用）</text>
+</svg>

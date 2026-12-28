@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-600 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-color: #f4f6f9;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-200;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-300;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* 三栏工作区：左（概览）/ 中（主视图）/ 右（详情） */
+  .page-grid {
+    @apply grid min-h-0 gap-5 overflow-hidden p-5;
+    height: 100%;
+    grid-template-columns: minmax(268px, 0.9fr) minmax(0, 1.9fr) minmax(280px, 0.9fr);
+  }
+
+  .col-stack {
+    @apply flex min-h-0 flex-col gap-5 overflow-y-auto;
+  }
+
+  .col-stack > * {
+    @apply flex-none;
+  }
+
+  /* 主卡片质感：细边框 + 极轻投影（不用重黑阴影） */
+  .surface {
+    @apply rounded-2xl border border-slate-200/60 bg-white shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)];
+  }
+
+  .num {
+    @apply font-mono font-bold tabular-nums tracking-tight;
+  }
+}
+
+@media (max-width: 1320px) {
+  .page-grid {
+    @apply gap-4 p-4;
+    grid-template-columns: minmax(248px, 0.86fr) minmax(0, 1.7fr) minmax(260px, 0.86fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .col-stack {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 820px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    @apply gap-4 p-4;
+  }
+}

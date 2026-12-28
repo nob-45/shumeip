@@ -1,0 +1,9 @@
+# serial-ctrl-uncapped: http://127.0.0.1:8090 model=256x256 backend=onnxruntime max_fps=0.0 box_render=blur (10.0s/phase)
+detect=off  /stream    {'frames': 185, 'fps': 18.51, 'p50': 70.3, 'p95': 77.1, 'p99': 78.3, 'max': 80.3}
+detect=off  /processed {'frames': 184, 'fps': 18.28, 'p50': 63.8, 'p95': 79.2, 'p99': 86.4, 'max': 108.5}
+detect=off  render_ms avg=13.17 privacy=10.24 encode=1.18 ttl=4.0  infer runs=76 fps=6.82 avg_ms=130.78 prio=default priority
+detect=on   /stream    {'frames': 180, 'fps': 17.97, 'p50': 64.6, 'p95': 81.0, 'p99': 83.7, 'max': 86.4}
+detect=on   /processed {'frames': 179, 'fps': 17.78, 'p50': 52.8, 'p95': 92.1, 'p99': 110.1, 'max': 128.0}
+detect=on   render_ms avg=16.92 privacy=27.8 encode=1.34 ttl=4.0  infer runs=165 fps=6.13 avg_ms=155.96 prio=default priority
+# delta  /processed p95 79.2 -> 92.1 ms   max 108.5 -> 128.0 ms   fps 18.28 -> 17.78
+# verdict: /processed still stutters while detection runs

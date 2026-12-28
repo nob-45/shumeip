@@ -1,0 +1,4 @@
+nohup: ignoring input
+Sketch uses 374829 bytes (11%) of program storage space. Maximum is 3145728 bytes.
+Global variables use 34156 bytes (10%) of dynamic memory, leaving 293524 bytes for local variables. Maximum is 327680 bytes.
+EXIT_CODE=0

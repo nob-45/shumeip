@@ -1,0 +1,25 @@
+# Runtime dependencies of the Pi local AI assistant.
+#
+#   pip install -r requirements.txt
+#
+# piper-tts pulls onnxruntime + numpy; requests is used for the Ollama HTTP API.
+# RPi.GPIO is needed by the built-in DHT11/DHT22 bit-banged driver (the fallback
+# when adafruit_dht is not installed).  It compiles from source in ~20 s.
+#
+# pyaudio is OPTIONAL: playback defaults to the `aplay` CLI (alsa-utils), which
+# is always present on Raspberry Pi OS and does not need portaudio headers.
+# If you want the pyaudio backend instead (needs root):
+#     sudo apt install portaudio19-dev python3-pyaudio
+#     ./.venv/bin/pip install pyaudio
+piper-tts>=1.2,<2
+vosk>=0.3.45,<0.4
+requests>=2.28
+pyserial>=3.5
+flask>=3.0,<4
+RPi.GPIO>=0.7; platform_machine == "aarch64" or platform_machine == "armv7l"
+# --- 在线语音（豆包实时对话，--online）--------------------------------------
+# 全双工采集+播放走 PortAudio（系统包 libportaudio2），16k/48k 重采样用 scipy。
+# 不开 --online 时这些依赖不会被 import，可以省略。
+sounddevice>=0.4.6
+scipy>=1.10
+websockets>=12

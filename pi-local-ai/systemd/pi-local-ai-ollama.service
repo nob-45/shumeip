@@ -1,0 +1,19 @@
+[Unit]
+Description=Ollama server for pi-local-ai (user)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/.cline/data/workspaces/chat/pi-local-ai
+Environment=OLLAMA_MODELS=/home/pi/.cline/data/workspaces/chat/pi-local-ai/models/ollama
+Environment=OLLAMA_HOST=127.0.0.1:11434
+Environment=GODEBUG=netdns=cgo
+ExecStart=/home/pi/.cline/data/workspaces/chat/pi-local-ai/vendor/ollama/bin/ollama serve
+Restart=always
+RestartSec=3
+StandardOutput=append:/home/pi/.cline/data/workspaces/chat/pi-local-ai/logs/ollama-service.log
+StandardError=append:/home/pi/.cline/data/workspaces/chat/pi-local-ai/logs/ollama-service.log
+
+[Install]
+WantedBy=default.target

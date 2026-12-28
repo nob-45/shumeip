@@ -1,0 +1,16 @@
+[link] opening /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 @ 921600 baud
+[web] YOLO   : yolov8n-256.onnx imgsz=256 backend=onnxruntime threads=2 (加载 0.3s)
+[web] 推理节奏: 每 0s 一帧 | nice +0 | 框过期 4s -> 热力图不受推理拖累
+[infer] cpu priority: default priority  interval=0.00s
+[vision] started  mode=heatmap_boxes  order=YOLO->heatmap  detect=threaded
+[web] 控制页面    http://localhost:8090/
+[web] 原始流      http://localhost:8090/stream
+[web] 热力图流    http://localhost:8090/processed
+[web] 快照        http://localhost:8090/snapshot  |  /snapshot/processed  |  /snapshot/detect
+[web] 状态        http://localhost:8090/status  |  http://localhost:8090/vision
+[link] connected to /dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+[esp32] CAM_OK xclk=20000000 sensor=OV3660 pid=0x3660
+[esp32] ESP32CAM_READY fw=1.0 mac=04CC78BD2A58 psram=yes heap=267884 size=QVGA 320x240
+[web] 已收到第一帧: 320x240
+ * Serving Flask app 'camera_server'
+ * Debug mode: off

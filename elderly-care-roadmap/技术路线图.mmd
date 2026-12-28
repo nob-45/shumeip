@@ -1,0 +1,77 @@
+%% 系统技术路线图（自上而下 · 四层四色）
+%% 渲染：VSCode(装 Markdown Preview Mermaid) / Obsidian / Typora，或粘贴到 https://mermaid.live 导出 PNG·SVG
+%% 导出建议：mermaid.live → Actions → PNG（宽度 2000px 以上）
+
+flowchart TD
+  subgraph S1["① 感知层 · 硬件采集与数据整形"]
+    direction LR
+    A1["视觉感知<br/>ESP32-CAM<br/>USB 直连 · V4L2 节点 · 640×480@15fps"]
+    A2["音频交互<br/>USB 二合一 麦克风+扬声器<br/>零 GPIO · 硬件 NS + AEC"]
+    A3["睡眠雷达<br/>Seeed MR60BHA1<br/>USB 转串口 · 正对胸廓 · 心率/呼吸/在床"]
+    A4["跌倒雷达<br/>DFRobot C1001<br/>原生 UART · 顶装俯视 · 姿态/跌倒"]
+    A5["环境感知 · 全数字接口<br/>A02YYUW 水位（3cm 盲区）· SHT40 温湿度（±0.2°C）<br/>Gravity CO 电化学（出厂校准）"]
+  end
+
+  subgraph S2["② 传输层 · 总线规划与数据分级网关"]
+    direction LR
+    B1["USB 2.0<br/>视觉 · 音频 · 双雷达转接"]
+    B2["原生 UART<br/>C1001 独占 · 独占 PL011"]
+    B3["I2C-1<br/>SHT40 · Gravity CO · 100kHz"]
+    B4["DSI<br/>7 寸官方触控屏 · 免驱"]
+    B5["udev 设备名固化<br/>/dev/ttyRadarSleep · /dev/ttyWaterLevel<br/>杜绝重启后串口错配"]
+    B6["唯一出域网关<br/>字段级白名单 · L0 拒绝序列化<br/>抓包即可证零外发"]
+  end
+
+  subgraph S3["③ 边缘计算层 · 流水线解耦与多模态融合"]
+    direction LR
+    C1["隐私视觉流水线<br/>V4L2 采集 → 共享内存环（丢旧保新）<br/>→ YOLO 检测（仅出包围框）<br/>→ 热力图渲染（不可逆）<br/>→ 硬件 H.264 编码"]
+    C2["雷达防误报流水线<br/>1.5s 窗口去抖 → 60s 冷却期<br/>→ 距离门动态校准<br/>→ 语音二次确认"]
+    C3["语音交互流水线<br/>唤醒「小康」→ Vosk 本地识别<br/>→ Qwen 端侧推理·多轮记忆<br/>→ Piper TTS 本地合成"]
+    C4["多模态融合与事件分级状态机<br/>正常 → 关注 → 疑似 → 告警 → 已处置<br/>证据加权 · 时间对齐 · 空间语义约束"]
+  end
+
+  subgraph S4["④ 应用交互层 · 看板交互与断网高可用"]
+    direction LR
+    D1["本地 7 寸 DSI 触控屏<br/>免驱 · 断网时唯一可信界面"]
+    D2["局域网 Web 看板<br/>仅脱敏热力图 + 事件时间线 + 曲线"]
+    D3["自然语音对话<br/>主动关怀 · 抢占打断 · 双向确认"]
+    D4["断网降级 ≠ 系统失效<br/>实时链路零公网依赖<br/>推送失败入本地队列 · 联网续传"]
+  end
+
+  subgraph SR["端云数据分级 · 贯穿全链路的隐私约束"]
+    direction LR
+    R0["L0 原始数据<br/>仅进程内存 · 阅后即焚 · 架构级禁外发"]
+    R1["L1 脱敏特征<br/>热力图/数值 · 仅局域网加密"]
+    R2["L2 事件摘要<br/>告警类型/时间戳 · 可推云端（可选）"]
+  end
+
+  A5 -->|"标准化数据块：id · ts · seq · payload · quality"| B1
+  B6 -->|"共享内存零拷贝 · 串口/总线句柄直读"| C1
+  C4 -->|"L1 热力图 + L2 事件摘要"| D1
+  D3 -.->|"语音抢占 / 二次确认回写"| C4
+
+  A1 -.-> R0
+  C1 -.-> R1
+  D2 -.-> R2
+
+  classDef l1 fill:#EAF1FE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A
+  classDef l2 fill:#E6F6F4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A
+  classDef l3 fill:#FEF3E4,stroke:#E07A0C,stroke-width:1.5px,color:#0F172A
+  classDef l4 fill:#F3EDFE,stroke:#7C3AED,stroke-width:1.5px,color:#0F172A
+  classDef l0 fill:#FDE8ED,stroke:#E11D48,stroke-width:1.5px,color:#7F1D1D
+  classDef l1d fill:#FEF5E0,stroke:#EA9A0B,stroke-width:1.5px,color:#78350F
+  classDef l2d fill:#E7F7EC,stroke:#16A34A,stroke-width:1.5px,color:#14532D
+
+  class A1,A2,A3,A4,A5 l1
+  class B1,B2,B3,B4,B5,B6 l2
+  class C1,C2,C3,C4 l3
+  class D1,D2,D3,D4 l4
+  class R0 l0
+  class R1 l1d
+  class R2 l2d
+
+  style S1 fill:#F7FAFF,stroke:#C3D6F9,stroke-width:2px,color:#1E4FBF
+  style S2 fill:#F2FBF9,stroke:#A9DED8,stroke-width:2px,color:#0B7A70
+  style S3 fill:#FFFBF3,stroke:#F6D3A6,stroke-width:2px,color:#C4680A
+  style S4 fill:#FAF6FF,stroke:#D5C4F8,stroke-width:2px,color:#6425D0
+  style SR fill:#FCFDFF,stroke:#CBD5E1,stroke-width:2px,color:#475569

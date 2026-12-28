@@ -1,0 +1,9 @@
+# ctrl: http://127.0.0.1:8090 model=256x256 backend=onnxruntime max_fps=20.0 box_render=blur (10.0s/phase)
+detect=off  /stream    {'frames': 113, 'fps': 11.17, 'p50': 91.4, 'p95': 94.3, 'p99': 109.3, 'max': 116.7}
+detect=off  /processed {'frames': 112, 'fps': 10.94, 'p50': 101.4, 'p95': 133.6, 'p99': 202.6, 'max': 238.2}
+detect=off  render_ms avg=47.18 privacy=16.82 encode=3.9 ttl=4.0  infer runs=40 fps=6.7 avg_ms=139.43 prio=default priority
+detect=on   /stream    {'frames': 107, 'fps': 10.53, 'p50': 92.1, 'p95': 115.5, 'p99': 134.0, 'max': 134.6}
+detect=on   /processed {'frames': 94, 'fps': 9.25, 'p50': 96.8, 'p95': 263.9, 'p99': 319.3, 'max': 359.8}
+detect=on   render_ms avg=58.56 privacy=18.07 encode=1.35 ttl=4.0  infer runs=136 fps=5.22 avg_ms=153.67 prio=default priority
+# delta  /processed p95 133.6 -> 263.9 ms   max 238.2 -> 359.8 ms   fps 10.94 -> 9.25
+# verdict: /processed still stutters while detection runs

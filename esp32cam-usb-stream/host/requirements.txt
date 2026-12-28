@@ -1,0 +1,27 @@
+# Host-side (Raspberry Pi) dependencies for the ESP32-CAM USB serial viewer.
+pyserial>=3.5              # /dev/ttyUSB0 access
+Flask>=3.0                 # local MJPEG web server
+Pillow>=10.0               # server-side JPEG decode / snapshot re-encode
+
+# --- privacy heat map + YOLOv8n detection (host/vision_pipeline.py) ---------
+# Runtime: everything below is needed to *serve* the processed stream.
+numpy>=1.26
+opencv-python-headless<5   # heat map, mosaic, boxes, JPEG codec (4.x API)
+onnxruntime>=1.20          # CPU inference of the exported YOLOv8n graph
+
+# Optional: only if you want to compare backends with host/bench_detector.py.
+# ncnn was measured slower than onnxruntime on this Pi 4, so it is not used.
+# ncnn
+
+# --- model export only (tools/export_models.sh, run once) -------------------
+# PyTorch is NOT needed to serve. Install the CPU-only wheels to avoid the
+# ~2 GB NVIDIA CUDA runtime that the default PyPI build pulls in:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+#   pip install --no-deps ultralytics
+#   pip install matplotlib scipy requests tqdm psutil py-cpuinfo pandas ultralytics-thop
+# torch>=2.6               # CPU build, export only
+# ultralytics>=8.3         # yolov8n.pt -> ONNX / NCNN export
+
+# Optional: extra cross-check of the decoded frames (probe_serial.py --opencv).
+# opencv-python-headless already covers this.
+

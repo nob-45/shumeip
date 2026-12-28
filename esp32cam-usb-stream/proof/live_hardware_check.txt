@@ -1,0 +1,118 @@
+================================================================================
+真机复核：ESP32-CAM 重启后的 USB 串口链路 + 右窗帧率缺陷修复
+2026-10-14  树莓派 4B / ESP32-CAM(OV3660) / /dev/ttyUSB0(CH340 1a86:7523) @921600
+================================================================================
+
+背景：上一轮结论全部来自 dir:tests/assets 重放（当时板子硬件故障，各波特率/DTR-RTS
+极性都收不到 0 字节）。ESP32 重启后第一次拿到真实硬件数据，复核并修正。
+
+--------------------------------------------------------------------------------
+[1] 硬件恢复证据
+--------------------------------------------------------------------------------
+dmesg（内核重新枚举，无需拔插驱动）：
+  [ 2070.622212] usb 1-1.1: USB disconnect, device number 3
+  [ 2070.622941] ch341-uart ttyUSB0: ch341-uart converter now disconnected ...
+  [ 2073.914888] usb 1-1.1: new full-speed USB device number 4 using xhci_hcd
+  [ 2074.008970] usb 1-1.1: New USB device found, idVendor=1a86, idProduct=7523
+  [ 2074.019290] usb 1-1.1: ch341-uart converter now attached to ttyUSB0
+lsusb        : 1a86:7523 QinHeng Electronics CH340 serial converter
+/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 -> ../../ttyUSB0
+
+host/probe_serial.py --opencv -n 5        （5 帧全部 cv2 解码成功）
+  [esp32] CAM_OK xclk=20000000 sensor=OV3660 pid=0x3660
+  [esp32] ESP32CAM_READY fw=1.0 mac=04CC78BD2A58 psram=yes heap=267884 size=QVGA 320x240
+  frame_001 2504 B / frame_002 3483 B / frame_003 3467 B / frame_004 3558 B /
+  frame_005 3461 B，均 320x240，head[FF D8 FF E0 00 10 4A 46 49 46 00 01]
+  tail[…FF D9]，cv2=(240, 320, 3)
+  结论: ✓ 串口图像链路正常
+
+host/probe_serial.py -n 200 -t 25           （持续压力）
+  收到帧数 200（坏帧 0）· 实测 18.18 fps · 最后一帧 320x240 / 3658 B
+
+服务端 /status: frames=445  bad_frames=0  fps=17.93  last_error=""  age=0.04 s
+
+注：横幅里的 mac=04CC78BD2A58 与 README §1 记录的 58:2a:bd:78:cc:04 是同一颗芯片，
+固件把 6 个字节按反序打印而已，不是换了板子。
+
+--------------------------------------------------------------------------------
+[2] 真机全链路自检
+--------------------------------------------------------------------------------
+修复前（当时默认 --max-fps 20）：proof/selftest_serial.txt
+  结果: 23 通过 / 1 警告 / 0 失败
+  ✅ /stream   18.4 fps（6.7s 内 124 分片）      ← 左窗正常
+  ✅ /processed 9.5 fps（6.1s 内  58 分片）      ← 右窗只有左窗一半！
+  ⚠️ /snapshot/detect 仍是原始画面 -- sat>120 占比 62.2%
+      （启发式阈值 60% 被"画面偏暖色/偏暗"顶掉；本机原始帧 mean_sat=112.9 而合成
+       测试图只有 22.9。功能无问题，判据太粗。）
+
+修复后（默认 --max-fps 0）：proof/selftest_serial_final.txt
+  结果: 24 通过 / 0 警告 / 0 失败
+  ✅ /stream   18.5 fps（6.1s 内 112 分片）
+  ✅ /processed 18.9 fps（6.0s 内 114 分片）     ← 与左窗同速
+  同一条 ⚠️ 检查项本次 PASS（sat>120 占比 7.0%）→ 确认上次是场景相关，非缺陷
+  /status: render avg 10.44 ms, fps 18.84, max_fps 30.0, bad_frames 0
+
+--------------------------------------------------------------------------------
+[3] 发现并修复的真正缺陷：--max-fps 默认值把右窗砍了一半
+--------------------------------------------------------------------------------
+渲染一帧只要 ~10 ms（decode 0.81 + privacy 8.27 + encode 1.19），却限制 20 fps？
+因为闸门实现是「距上次渲染不足 1/max_fps 就丢掉这一帧」，而 921600 baud 下到达间隔
+是突发式的（QVGA 实测 p50≈49.7 ms、p95≈75 ms、均值 54 ms），于是 50 ms 的闸门
+稳定丢掉每两帧中的一帧。
+
+同一台机器、同一路串口，各测 8 秒（/tmp/fps_matrix.log）：
+  | 配置             | /stream | /processed |
+  | --max-fps 0      | 18.46   | 18.55      |   ← 现默认
+  | --max-fps 40     | 18.61   | 16.77      |
+  | --max-fps 20     | 18.06   |  9.78      |   ← 旧默认，右窗恰好一半
+
+--------------------------------------------------------------------------------
+[4] 去优先级修复在真机（且右窗不再限速）上的 A/B
+--------------------------------------------------------------------------------
+host/bench_stream.py --secs 10，检测关/开各一段，两个 MJPEG 客户端同时在线：
+
+新默认（interval 1.0 / nice 10 / max_fps 0）：proof/bench_stream_serial_fix_uncapped.txt
+  detect=off  /processed 18.55 fps  p50 46.1  p95 76.9  max 101.0
+  detect=on   /processed 18.29 fps  p50 56.5  p95 82.9  max 100.7
+  → 推理只让 p95 +6.0 ms、fps -1.4%；渲染自身 privacy_ms 6.08 → 6.33（基本不动）
+  /stream 18.56 → 18.26 fps
+
+旧行为（interval 0 / nice 0 / max_fps 0）：proof/bench_stream_serial_ctrl_uncapped.txt
+  detect=off  /processed 18.28 fps  p50 63.8  p95 79.2  max 108.5
+  detect=on   /processed 17.78 fps  p50 52.8  p95 92.1  max 128.0
+  → p95 +12.9 ms、max +19.5 ms、fps -2.7%；渲染自身 privacy_ms 10.24 → 27.8（2.7×！）
+  /stream 18.51 → 17.97 fps
+  verdict: "/processed still stutters while detection runs"（新默认则通过）
+
+结论：真机上修复把推理造成的 p95 惩罚砍掉一半（+12.9 → +6.0 ms）、消除 max 惩罚
+（128.0 → 100.7 ms），并让渲染线程自己的热力图步骤不再被抢（27.8 → 6.33 ms）。
+左窗 /stream 两次都在噪声内 —— 视觉处理依然不拖慢串口。
+
+--------------------------------------------------------------------------------
+[5] 本轮改了哪些文件
+--------------------------------------------------------------------------------
+host/camera_server.py
+  * --max-fps 默认 20.0 → 0.0，help 里写清闸门陷阱与实测数字
+  * 控制页滑块 value 20 → 0、标签加"（0 = 不限）"、tooltip 加警告
+    （滑块不随 /status 回填，所以"20"会真的被用户一点就应用）
+host/vision_selftest.py
+  * 控制接口用例 /vision/maxfps/20 → /vision/maxfps/30，避免"自检完把在线服务的
+    右窗永久砍一半"
+README.md
+  * §1 表格 /processed 9.3~10.9 fps → 18.5 fps；§2.2 线程表同步
+  * §2.3 新增真机 A/B 表 + privacy_ms 证据
+  * 可调项新增 --max-fps 段（含 0/40/20 三行矩阵）
+  * 路由表 /vision/maxfps 加"建议就用 0"
+  * 排错表：/processed 卡顿与"右窗只有左窗一半"两条，指向 max_fps
+  * §2.3 负结果仍保留（detect-interval 2.0 / box-render black / setswitchinterval
+    都无收益），未改动
+
+复现命令：
+  ./.venv/bin/python host/probe_serial.py --opencv -n 5
+  ./.venv/bin/python host/camera_server.py --http-port 8080 &
+  ./.venv/bin/python host/vision_selftest.py --url http://127.0.0.1:8080 --outdir proof
+  ./.venv/bin/python host/bench_stream.py --base http://127.0.0.1:8090 --secs 10
+  curl -s http://localhost:8080/vision/maxfps/0      # 若曾把上限调小，先放开
+
+残留问题：本机 yolo 推理 max_ms 偶发 284~617 ms（nice 10 下被渲染/串口正常抢占，
+框有 4 s TTL 兜底，不影响右窗）。若要更稳可 --imgsz 192。

@@ -1,0 +1,49 @@
+========================================================================
+ESP32-CAM 隐私热力图 + YOLO 自检   http://127.0.0.1:8090
+========================================================================
+
+[1] 服务可达性
+  ✅ [PASS] GET /status  -- mode=file-replay frames=63
+  ✅ [PASS] GET /vision  -- mode=heatmap_boxes order='1) YOLO on original  2) privacy heat map'
+  ✅ [PASS] 模型已加载  -- 256x256 backend=onnxruntime conf=0.35
+
+[2] 抓拍与画面风格分析
+  ✅ [PASS] /snapshot (原图)  -- 640x480 11.7 kB -> selftest_snapshot.jpg
+  ✅ [PASS] /snapshot/processed (热力图)  -- 810x1080 184.4 kB -> selftest_snapshot_processed.jpg
+  ✅ [PASS] /snapshot/heatmap (纯热力图)  -- 1280x720 168.2 kB -> selftest_snapshot_heatmap.jpg
+  ✅ [PASS] /snapshot/detect (检测框)  -- 1280x720 110.0 kB -> selftest_snapshot_detect.jpg
+  ✅ [PASS] 热力图饱和度提升  -- mean_sat 22.9 -> 198.3
+  ✅ [PASS] 处理图为伪彩热力图（高饱和像素占比）  -- sat>120 占比 2.2% -> 96.9%（+94.7 个百分点；纯热力图为 99.7%）
+  ✅ [PASS] 处理图确实被改写  -- 平均像素差 84.5/255  (320x240 同分辨率对比)
+  ✅ [PASS] /snapshot/heatmap 为纯热力图  -- mean_sat=192.0  sat>120 占比 99.7%
+  ✅ [PASS] /snapshot/detect 仍是原始画面  -- sat>120 占比 30.3%（远低于热力图的 ~96% -> 检测框画在未处理帧上）
+
+[3] 目标识别证据
+  ✅ [PASS] /snapshot/detect 检出目标（实时画面）  -- 数量=2 类别=[person:0.83,person:0.73]
+
+[4] 实时流
+  ✅ [PASS] /stream MJPEG (原始)  -- 6.0s 内 68 个完整分片 ≈ 11.3 fps (SOI=68/EOI=67)
+  ✅ [PASS] /processed MJPEG (热力图)  -- 6.2s 内 70 个完整分片 ≈ 11.4 fps (SOI=70/EOI=69)
+
+[5] 处理顺序证明：必须「先 YOLO，后热力图」
+       (conf_thres 固定为 0.35)
+       原图（无隐私）                    -> 5 个目标   最高 bus 0.83
+       先转热力图 block=6              -> 2 个目标   最高 person 0.65
+       先转热力图 block=12             -> 0 个目标   最高 —
+       先转最强隐私 thermal block=20    -> 0 个目标   最高 —
+  ✅ [PASS] 顺序正确  -- 原图可检出目标；强隐私热力图对检测器完全破坏 -> 顺序只能是 YOLO→热力图
+
+[6] 实时控制接口
+  ✅ [PASS] GET /vision/detect/off  -- value=False
+  ✅ [PASS] GET /vision/detect/on  -- value=True
+  ✅ [PASS] GET /vision/mode/thermal  -- value=thermal
+  ✅ [PASS] GET /vision/mode/heatmap_boxes  -- value=heatmap_boxes
+  ✅ [PASS] GET /vision/colormap/jet  -- value=jet
+  ✅ [PASS] GET /vision/colormap/turbo  -- value=turbo
+  ✅ [PASS] GET /vision/conf/0.30  -- value=0.3
+  ✅ [PASS] GET /vision/maxfps/20  -- value=20.0
+
+========================================================================
+结果: 24 通过 / 0 警告 / 0 失败
+截图已保存到: proof
+========================================================================

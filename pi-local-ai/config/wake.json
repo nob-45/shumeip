@@ -1,0 +1,24 @@
+{
+  "_comment": "唤醒词配置。改完重启 pi-local-ai.service 生效；环境变量 PI_WAKE_* 和命令行 --wake-* 可覆盖本文件（命令行优先）。aliases 是同音写法：Vosk 常把“小康”识别成同音词，用 ./tools/wake.sh test <wav> 校准。",
+  "enabled": true,
+  "words": [
+    {
+      "phrase": "小康 小康",
+      "aliases": ["小康小康", "小抗小康", "小抗小抗", "小看小康", "小看小看", "向康向康"]
+    }
+  ],
+  "ack": true,
+  "ack_text": "我在，请讲。",
+  "seconds": 4.0,
+  "cooldown": 1.2,
+  "fuzzy": 0.75,
+  "partial_hits": 2,
+  "vad": true,
+  "vad_rms": 140,
+  "vad_factor": 2.5,
+  "stats_interval": 10.0,
+  "debug": false,
+  "device": "auto",
+  "source": "auto",
+  "source_speed": 1.0
+}

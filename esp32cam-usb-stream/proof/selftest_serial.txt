@@ -1,0 +1,56 @@
+========================================================================
+ESP32-CAM 隐私热力图 + YOLO 自检   http://127.0.0.1:8080
+========================================================================
+
+[1] 服务可达性
+  ✅ [PASS] GET /status  -- mode=serial frames=185
+  ✅ [PASS] GET /vision  -- mode=heatmap_boxes order='1) YOLO on original  2) privacy heat map'
+  ✅ [PASS] 模型已加载  -- 256x256 backend=onnxruntime conf=0.35
+
+[2] 抓拍与画面风格分析
+  ✅ [PASS] /snapshot (原图)  -- 320x240 4.9 kB -> selftest_snapshot.jpg
+  ✅ [PASS] /snapshot/processed (热力图)  -- 320x240 19.3 kB -> selftest_snapshot_processed.jpg
+  ✅ [PASS] /snapshot/heatmap (纯热力图)  -- 320x240 18.9 kB -> selftest_snapshot_heatmap.jpg
+  ✅ [PASS] /snapshot/detect (检测框)  -- 320x240 4.9 kB -> selftest_snapshot_detect.jpg
+  ✅ [PASS] 热力图饱和度提升  -- mean_sat 112.9 -> 196.2
+  ✅ [PASS] 处理图为伪彩热力图（高饱和像素占比）  -- sat>120 占比 40.8% -> 96.6%（+55.8 个百分点；纯热力图为 96.6%）
+  ✅ [PASS] 处理图确实被改写  -- 平均像素差 105.3/255  (320x240 同分辨率对比)
+  ✅ [PASS] /snapshot/heatmap 为纯热力图  -- mean_sat=198.3  sat>120 占比 96.6%
+  ⚠️  [WARN] /snapshot/detect 仍是原始画面  -- sat>120 占比 62.2%（远低于热力图的 ~96% -> 检测框画在未处理帧上）
+
+[3] 目标识别证据
+  ✅ [PASS] YOLO 检出能力（本地测试图回退）  -- 实时画面无可识别目标；bus.jpg -> 5 个目标 最高 bus 0.83
+
+[4] 实时流
+  ✅ [PASS] /stream MJPEG (原始)  -- 6.7s 内 124 个完整分片 ≈ 18.4 fps (SOI=124/EOI=123)
+  ✅ [PASS] /processed MJPEG (热力图)  -- 6.1s 内 58 个完整分片 ≈ 9.5 fps (SOI=58/EOI=57)
+
+[5] 处理顺序证明：必须「先 YOLO，后热力图」
+       (conf_thres 固定为 0.35)
+       原图（无隐私）                    -> 5 个目标   最高 bus 0.83
+       先转热力图 block=6              -> 2 个目标   最高 person 0.65
+       先转热力图 block=12             -> 0 个目标   最高 —
+       先转最强隐私 thermal block=20    -> 0 个目标   最高 —
+  ✅ [PASS] 顺序正确  -- 原图可检出目标；强隐私热力图对检测器完全破坏 -> 顺序只能是 YOLO→热力图
+
+[6] 实时控制接口
+  ✅ [PASS] GET /vision/detect/off  -- value=False
+  ✅ [PASS] GET /vision/detect/on  -- value=True
+  ✅ [PASS] GET /vision/mode/thermal  -- value=thermal
+  ✅ [PASS] GET /vision/mode/heatmap_boxes  -- value=heatmap_boxes
+  ✅ [PASS] GET /vision/colormap/jet  -- value=jet
+  ✅ [PASS] GET /vision/colormap/turbo  -- value=turbo
+  ✅ [PASS] GET /vision/conf/0.30  -- value=0.3
+  ✅ [PASS] GET /vision/maxfps/20  -- value=20.0
+
+========================================================================
+结果: 23 通过 / 1 警告 / 0 失败
+截图已保存到: proof
+========================================================================
+selftest_rc=0
+=== /status ===
+{"age":0.03,"bad_frames":0,"banner":"ESP32CAM_READY fw=1.0 mac=04CC78BD2A58 psram=yes heap=267884 size=QVGA 320x240","baud":921600,"bytes_total":1694594,"connected":true,"fps":18.38,"frames":459,"framesizes":["QVGA 320x240","HVGA 480x320","VGA 640x480","CIF 400x296","QQVGA 160x120"],"last_error":"","last_frame_ts":1791980963.0797796,"last_height":240,"last_size":3691,"last_width":320,"mode":"serial","port":"/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0","vision":{"box_render":"blur","colormap":"turbo","detect_enabled":true,"detect_style":"threaded/async","detection_age_s":0.404,"detections":[],"detector":{"backend":"onnxruntime","conf_thres":0.3,"dynamic_input":false,"input_size":"256x256","iou_thres":0.45,"model":"/home/pi/.cline/data/workspaces/chat/esp32cam-usb-stream/models/yolov8n-256.onnx","num_classes":80,"providers":["CPUExecutionProvider"],"threads":2},"inference":{"avg_ms":129.01,"cpu_priority":"nice=10 (yields to render/serial threads)","detected":0,"enabled":true,"errors":0,"fps":0.97,"interval_s":1.0,"last_labels":[],"last_ms":207.42,"max_ms":207.42,"min_ms":113.98,"runs":25,"skipped_frames":2,"total_detections":0},"mode":"heatmap_boxes","order":"1) YOLO on original  2) privacy heat map","privacy":{"block":6,"box_render":"blur","colormap":"turbo","draw_boxes":true,"draw_legend":true,"mode":"heatmap_boxes"},"render":{"avg_ms":10.85,"box_ttl":4.0,"decode_ms":0.85,"detect_ms":0.03,"enabled":true,"encode_ms":1.08,"errors":0,"fps":8.88,"frames":230,"inline_detect":false,"last_ms":10.01,"max_fps":20.0,"mode":"heatmap_boxes","passthrough_frames":0,"privacy_ms":8.04,"size":[320,240]}}}
+
+=== /vision ===
+{"box_render":"blur","colormap":"turbo","detect_enabled":true,"detect_style":"threaded/async","detection_age_s":0.429,"detections":[],"detector":{"backend":"onnxruntime","conf_thres":0.3,"dynamic_input":false,"input_size":"256x256","iou_thres":0.45,"model":"/home/pi/.cline/data/workspaces/chat/esp32cam-usb-stream/models/yolov8n-256.onnx","num_classes":80,"providers":["CPUExecutionProvider"],"threads":2},"inference":{"avg_ms":129.01,"cpu_priority":"nice=10 (yields to render/serial threads)","detected":0,"enabled":true,"errors":0,"fps":0.97,"interval_s":1.0,"last_labels":[],"last_ms":207.42,"max_ms":207.42,"min_ms":113.98,"runs":25,"skipped_frames":2,"total_detections":0},"mode":"heatmap_boxes","order":"1) YOLO on original  2) privacy heat map","privacy":{"block":6,"box_render":"blur","colormap":"turbo","draw_boxes":true,"draw_legend":true,"mode":"heatmap_boxes"},"render":{"avg_ms":10.85,"box_ttl":4.0,"decode_ms":0.85,"detect_ms":0.03,"enabled":true,"encode_ms":1.08,"errors":0,"fps":8.88,"frames":230,"inline_detect":false,"last_ms":10.01,"max_fps":20.0,"mode":"heatmap_boxes","passthrough_frames":0,"privacy_ms":8.04,"size":[320,240]}}
+

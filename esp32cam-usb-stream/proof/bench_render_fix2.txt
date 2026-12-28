@@ -1,0 +1,13 @@
+# fix2: interval=2.0s nice=10 box=blur source=12.0 fps (4 images, 12.0s/phase)
+detect=off  source {'frames': 131, 'fps': 10.9, 'p50': 95.7, 'p95': 96.5, 'p99': 102.9, 'max': 104.4}
+detect=off  render {'frames': 131, 'fps': 10.87, 'p50': 98.9, 'p95': 135.8, 'p99': 171.8, 'max': 172.9}
+detect=off  render_ms avg=42.83 decode=7.82 detect=0.0 privacy=43.26 encode=11.11
+detect=off  infer    runs=4 fps=0.5 avg_ms=157.94 skipped=159 prio=nice=10 (yields to render/serial threads)
+detect=off  cpu%     {'python': '108.4% nice=0,10'}
+detect=on   source {'frames': 129, 'fps': 10.8, 'p50': 95.9, 'p95': 100.5, 'p99': 111.6, 'max': 111.8}
+detect=on   render {'frames': 130, 'fps': 10.79, 'p50': 102.0, 'p95': 160.2, 'p99': 189.6, 'max': 196.6}
+detect=on   render_ms avg=44.93 decode=2.51 detect=0.04 privacy=16.88 encode=3.71
+detect=on   infer    runs=13 fps=0.5 avg_ms=152.97 skipped=159 prio=nice=10 (yields to render/serial threads)
+detect=on   cpu%     {'python': '143.6% nice=0,10'}
+# delta  p95 135.8 -> 160.2 ms   max 172.9 -> 196.6 ms   fps 10.87 -> 10.79
+# verdict: render cadence still degrades with detection on
